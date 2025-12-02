@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0c0a12">
+    <meta name="description" content="Ko2 - Multi-model AI platform with GPT-4o, Claude, Gemini, DeepSeek for text and FLUX, Grok, Qwen for image generation.">
+    <title>Ko2 - Advanced AI Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Dark palette with purple undertones - matching logo */
+            --bg-void: #08070c;
+            --bg-primary: #0c0a12;
+            --bg-secondary: #12101a;
+            --bg-tertiary: #1a1724;
+            --bg-elevated: #201c2a;
+
+            /* Primary accent - Purple (from logo text glow) */
+            --accent-primary: #9b6dff;
+            --accent-hover: #b088ff;
+            --accent-muted: #7c4ddb;
+            --accent-glow: rgba(155, 109, 255, 0.15);
+
+            /* Secondary accent - Cyan (from logo circle) */
+            --accent-cyan: #4ab3ff;
+            --accent-cyan-muted: rgba(74, 179, 255, 0.1);
+
+            /* Text hierarchy */
+            --text-primary: #f0eef5;
+            --text-secondary: #a8a4b4;
+            --text-tertiary: #706c80;
+            --text-muted: #504c5c;
+
+            /* Borders */
+            --border-subtle: rgba(155, 109, 255, 0.08);
+            --border-default: rgba(155, 109, 255, 0.15);
+            --border-strong: rgba(155, 109, 255, 0.25);
+
+            /* Transitions */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-void);
+            color: var(--text-secondary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle gradient overlay */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(74, 179, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(155, 109, 255, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 48px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color var(--duration-normal) var(--ease-out);
+        }
+
+        .logo-container:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .description {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 560px;
+            margin: 0 auto 24px;
+            font-weight: 400;
+        }
+
+        .telegram-highlight {
+            display: inline-block;
+            color: var(--text-tertiary);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            margin-bottom: 56px;
+            transition: all var(--duration-normal) var(--ease-out);
+        }
+
+        .telegram-highlight:hover {
+            border-color: var(--border-default);
+            color: var(--text-secondary);
+        }
+
+        /* CTA Buttons */
+        .cta-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 120px;
+        }
+
+        .cta-btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--duration-normal) var(--ease-out);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .cta-btn.primary {
+            background: var(--accent-primary);
+            color: var(--text-primary);
+            border: none;
+        }
+
+        .cta-btn.primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-default);
+        }
+
+        .cta-btn.secondary:hover {
+            border-color: var(--text-tertiary);
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+        }
+
+        .cta-btn.cyan {
+            background: var(--accent-cyan);
+            color: #0c0a12;
+            border: none;
+        }
+
+        .cta-btn.cyan:hover {
+            background: #5cc4ff;
+            transform: translateY(-2px);
+        }
+
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 120px;
+        }
+
+        .feature-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 32px 28px;
+            transition: all var(--duration-normal) var(--ease-out);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            opacity: 0;
+            transition: opacity var(--duration-normal) var(--ease-out);
+        }
+
+        .feature-card:hover {
+            border-color: var(--border-default);
+            background: var(--bg-secondary);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+        }
+
+        .feature-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .feature-card:hover .feature-icon {
+            color: var(--accent-cyan);
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: var(--text-tertiary);
+            line-height: 1.6;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 0 auto 60px;
+            max-width: 200px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 60px;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .header {
+                padding: 48px 0 40px;
+            }
+
+            .logo-container {
+                width: 88px;
+                height: 88px;
+                margin-bottom: 32px;
+            }
+
+            h1 {
+                font-size: 48px;
+                letter-spacing: -1px;
+                margin-bottom: 8px;
+            }
+
+            .tagline {
+                font-size: 11px;
+                letter-spacing: 3px;
+                margin-bottom: 24px;
+            }
+
+            .description {
+                font-size: 15px;
+                padding: 0 8px;
+                margin-bottom: 20px;
+            }
+
+            .telegram-highlight {
+                font-size: 13px;
+                margin-bottom: 40px;
+            }
+
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 80px;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 14px 24px;
+                font-size: 14px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-bottom: 80px;
+            }
+
+            .feature-card {
+                padding: 24px 20px;
+            }
+
+            .feature-icon {
+                width: 36px;
+                height: 36px;
+                margin-bottom: 16px;
+            }
+
+            .feature-icon svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .feature-title {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .feature-description {
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 32px 0 48px;
+            }
+
+            .footer p {
+                font-size: 12px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 380px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .header {
+                padding: 36px 0 32px;
+            }
+
+            .logo-container {
+                width: 72px;
+                height: 72px;
+                margin-bottom: 24px;
+            }
+
+            h1 {
+                font-size: 40px;
+            }
+
+            .tagline {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .cta-btn {
+                padding: 12px 20px;
+                font-size: 13px;
+            }
+
+            .feature-card {
+                padding: 20px 16px;
+            }
+
+            .feature-title {
+                font-size: 15px;
+            }
+
+            .feature-description {
+                font-size: 12px;
+            }
+        }
+
+        /* Touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .cta-btn:active {
+                transform: scale(0.98);
+                opacity: 0.9;
+            }
+
+            .feature-card:active {
+                background: var(--bg-secondary);
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .header {
+                padding: 24px 0 20px;
+            }
+
+            .logo-container {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 16px;
+            }
+
+            h1 {
+                font-size: 32px;
+                margin-bottom: 6px;
+            }
+
+            .tagline {
+                margin-bottom: 16px;
+            }
+
+            .description {
+                margin-bottom: 16px;
+            }
+
+            .telegram-highlight {
+                margin-bottom: 24px;
+            }
+
+            .cta-container {
+                flex-direction: row;
+                margin-bottom: 40px;
+            }
+
+            .cta-btn {
+                max-width: 160px;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="/static/IMG_20251115_045445.jpg" alt="Ko2" onerror="this.style.display='none'">
+            </div>
+            <h1>Ko2</h1>
+            <p class="tagline">Unrestricted AI</p>
+            <p class="description">
+                Multi-model AI platform. GPT-4o, Claude, Gemini, DeepSeek for text.
+                FLUX, Grok, Qwen for images. Full creative control.
+            </p>
+            <span class="telegram-highlight">@UnboundGPT_bot</span>
+
+            <div class="cta-container">
+                <a href="/chat" class="cta-btn primary">Launch Chat</a>
+                <a href="/envision" class="cta-btn cyan">Envision</a>
+                <a href="https://t.me/UnboundGPT_bot" target="_blank" class="cta-btn secondary">Telegram</a>
+            </div>
+        </header>
+
+        <section class="features">
+            <a href="/chat" class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Text Models</h3>
+                <p class="feature-description">
+                    GPT-4o, Claude Sonnet, Gemini Pro, DeepSeek, Llama. Switch models mid-conversation.
+                </p>
+            </a>
+
+            <a href="/envision" class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Image Generation</h3>
+                <p class="feature-description">
+                    FLUX 1.1 Pro, Grok Aurora, Qwen2-VL. Multiple aspect ratios and styles.
+                </p>
+            </a>
+
+            <a href="/envision" class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                        <path d="M5 3v4"/>
+                        <path d="M3 5h4"/>
+                        <path d="M19 17v4"/>
+                        <path d="M17 19h4"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Image Editing</h3>
+                <p class="feature-description">
+                    Modify images with text prompts. Inpainting, outpainting, style transfer.
+                </p>
+            </a>
+
+            <a href="/envision" class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Video Generation</h3>
+                <p class="feature-description">
+                    Image-to-video synthesis. Generate clips from images or text.
+                </p>
+            </a>
+        </section>
+
+        <div class="divider"></div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Ko2</p>
+        </footer>
+    </div>
+</body>
+</html>
